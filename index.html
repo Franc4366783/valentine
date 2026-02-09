@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Important Question </title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #ffe6f0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .box {
+        text-align: center;
+    }
+
+    h1 {
+        color: #cc0052;
+        font-size: 26px;
+    }
+
+    button {
+        font-size: 18px;
+        padding: 12px 24px;
+        margin: 10px;
+        cursor: pointer;
+        position: relative;
+    }
+
+    #no {
+        position: absolute;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 22px;
+        animation: fly 3s linear infinite;
+    }
+
+    @keyframes fly {
+        from { transform: translateY(100vh); opacity: 1; }
+        to { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1 id="text">Czy zostaniesz moją Walentynką? 💕</h1>
+    <button onclick="yesClicked()">TAK 💖</button>
+    <button id="no">NIE 😭</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const text = document.getElementById("text");
+let escaped = false;
+
+noBtn.addEventListener("mouseover", () => {
+    if (!escaped) {
+        escaped = true;
+        noBtn.remove();
+        text.innerHTML = "Oj… NIE zniknęło ";
+    } else {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+});
+
+function yesClicked() {
+    text.innerHTML = "YAAAY! 😌💖";
+    explodeHearts();
+}
+
+function explodeHearts() {
+    for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
